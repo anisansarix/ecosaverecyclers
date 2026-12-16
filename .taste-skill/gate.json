@@ -1,0 +1,680 @@
+{
+ "start": "2026-12-16T10:30:48.000Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-16T10:40:45.980Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 37,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-16T10:44:52.310Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 24,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-16T10:48:23.232Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 7,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "E-waste recycling and HDD destruction",
+  "primary": "Request a pickup",
+  "rounds": 3,
+  "start": "2026-12-16T10:30:48.000Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "7063eed9c5e18587:60e6a72d",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "7063eed9c5e18587",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3.t-card \"Machinery: shredder and separators\"",
+    "msg": "\"Machinery: shredder and separators\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"EPR targets and pickup v\", \"Pickup and valuation req\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3.t-card \"Machinery: shredder and separators\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.wrap.grid > div.span-5.form-panel > div.section-head > p \"+91 99786 88663\"",
+    "msg": "a phone number in international format: \"+91 99786 88663\"; a visitor can dial it and reach a stranger (and 3 more like it: div.grid > div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1), div.span-5.form-panel > div.section-head > p > a.link:nth-of-type(1), div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.wrap.grid > div.span-5.form-panel > div.section-head > p \"+91 99786 88663\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h2#pickup-h \"Pickup and valuation request\"",
+    "msg": "the h2 starts 32px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h2#pickup-h \"Pickup and valuation request\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#services",
+    "msg": "117px between these sections, -73% against the median 427px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split / section#services"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / section#process",
+    "msg": "706px between these sections (never on one screen), +65% against the median 427px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#services / section#process"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#data-security / section#machinery",
+    "msg": "764px between these sections, +79% against the median 427px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#data-security / section#machinery"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#compliance / section#faq",
+    "msg": "800px between these sections, +87% against the median 427px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#compliance / section#faq"
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--split section.hero.hero--split \"GPCB CCA AWH-106289 · 65 MT/mont\"",
+    "msg": "with a 45-character h1 (heroes.json maxChars): ends at y 852, past the fold (844): 1.01 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--split section.hero.hero--split \"GPCB CCA AWH-106289 · 65 MT/mont\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"Twelve steps from pickup to recovery Eve\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-ph \"Twelve steps from pickup to recovery Eve\"",
+    "msg": "held on screen for 3 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "same-action",
+    "where": "section#faq > div.wrap.grid > div.span-5 > a.link \"Request a pickup\"",
+    "msg": "\"Request a pickup\" is a button in one place and a text link in another: one action in two looks",
+    "fix": "show one action one way: the same button wherever it repeats, or a text link everywhere",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"Twelve steps from pickup to recovery\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#services",
+    "msg": "178px between these sections, -33% against the median 266px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#process / section#data-security",
+    "msg": "146px between these sections, -45% against the median 266px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#pickup",
+    "msg": "347px between these sections, +30% against the median 266px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"ECOSAVE RECYCLERS\"",
+    "msg": "\"ECOSAVE RECYCLERS\" opens a section headed \"E-waste recycling for Gujarat industry\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"E-waste pickup24 to 48 hour doorstep fle\"",
+    "msg": "\"E-waste pickup24 to 48 hour doorstep fle\" opens a section headed \"Recycling and recovery services. Handled under one\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(3) \"Lamp and IT refurbishmentMercury-safe CF\"",
+    "msg": "\"Lamp and IT refurbishmentMercury-safe CF\" opens a section headed \"Recycling and recovery services. Handled under one\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"EPR for PIBOsCPCB portal target fulfillm\"",
+    "msg": "\"EPR for PIBOsCPCB portal target fulfillm\" opens a section headed \"Statutory compliance and corporate AMCs. 11-regist\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Process\"",
+    "msg": "\"Process\" opens a section headed \"Twelve steps from pickup to recovery\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Machinery\"",
+    "msg": "\"Machinery\" opens a section headed \"Three processing systems at Panoli GIDC. Engineere\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"E-waste pickup24 to 48 hour do\"",
+    "msg": "3 entries of one menu go to the same place (#services): \"E-waste pickup24 to 48 hour do\", \"Metal and cable recoveryCopper\", \"Lamp and IT refurbishmentMercu\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h2#compliance-h \"Statutory compliance and corporate AMCs.\"",
+    "msg": "a section heading of 8 words on 4 lines at 48px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-count",
+    "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary",
+    "msg": "the main action \"Request a pickup\" is on 5 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
+    "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"request a pickup\"",
+    "msg": "\"request a pickup\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "input#f-details",
+    "msg": "the count field lacks inputmode=\"numeric\": the phone shows the wrong keyboard and nothing fills it in",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#services \"Recycling and recovery services. Handled\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#data-security \"Physical hard drive destruction. Zero-br\"",
+    "msg": "pictures, effects and mocks cover 25% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#pickup \"Pickup and valuation request\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#services \"Recycling and recovery services. Handled\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#data-security \"Physical hard drive destruction. Zero-br\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#machinery \"Three processing systems at Panoli GIDC.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#compliance \"Statutory compliance and corporate AMCs.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap.mo-ph > div.mo-ph__stage > figure.mo-ph__pic:nth-of-type(1) > img \"WhatsApp%20Image%202026-12-16%20at%2012.\"",
+    "msg": "7 photographs are 3x or more wider than drawn on the phone, with no srcset: WhatsApp%20Image%202026-12-16%20at%2012.34.13%20PM is 1344px (330 KB) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#data-security \"Physical hard drive destruction. Zero-br\"",
+    "msg": "37% of the section is empty: 560px under its last (div.split-photo), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#compliance \"Statutory compliance and corporate AMCs.\"",
+    "msg": "39% of the section is empty: 592px under its last (div.split-photo), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 136,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "copy-headings",
+   "where": "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3.t-card \"Machinery: shredder and separators\"",
+   "msg": "\"Machinery: shredder and separators\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"EPR targets and pickup v\", \"Pickup and valuation req\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3.t-card \"Machinery: shredder and separators\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h2#pickup-h \"Pickup and valuation request\"",
+   "msg": "the h2 starts 32px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h2#pickup-h \"Pickup and valuation request\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--split / section#services",
+   "msg": "117px between these sections, -73% against the median 427px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split / section#services"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#services / section#process",
+   "msg": "706px between these sections (never on one screen), +65% against the median 427px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#services / section#process"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#data-security / section#machinery",
+   "msg": "764px between these sections, +79% against the median 427px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#data-security / section#machinery"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#compliance / section#faq",
+   "msg": "800px between these sections, +87% against the median 427px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#compliance / section#faq"
+   ]
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--split section.hero.hero--split \"GPCB CCA AWH-106289 · 65 MT/mont\"",
+   "msg": "with a 45-character h1 (heroes.json maxChars): ends at y 852, past the fold (844): 1.01 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--split section.hero.hero--split \"GPCB CCA AWH-106289 · 65 MT/mont\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "phone-number",
+   "where": "div.wrap.grid > div.span-5.form-panel > div.section-head > p \"+91 99786 88663\"",
+   "msg": "a phone number in international format: \"+91 99786 88663\"; a visitor can dial it and reach a stranger (and 3 more like it: div.grid > div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1), div.span-5.form-panel > div.section-head > p > a.link:nth-of-type(1), div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.wrap.grid > div.span-5.form-panel > div.section-head > p \"+91 99786 88663\""
+   ],
+   "reason": "Client brief explicitly specifies official contact number +91 99786 88663 for ECOSAVE RECYCLERS."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "Client h1 is 38 characters and fits cleanly on 3 lines at 1440px; 45-char stress test is wider than final copy."
+  }
+ ],
+ "warnCount": 31,
+ "at": "2026-12-16T10:48:23.232Z",
+ "openTold": true
+}

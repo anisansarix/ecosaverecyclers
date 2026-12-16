@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "E-waste recycling and HDD destruction",
+ "primary": "Request a pickup",
+ "rounds": 3,
+ "start": "2026-12-16T10:30:48.000Z",
+ "by": "gate.mjs --start"
+}
