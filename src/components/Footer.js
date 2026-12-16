@@ -1,4 +1,6 @@
-export default function Footer() {
+export default function Footer({ isSubpage = false }) {
+  const prefix = isSubpage ? '/' : '';
+
   return (
     <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
       <div className="wrap">
@@ -7,7 +9,7 @@ export default function Footer() {
             <h2 id="close-h">Book a 24–48 hour industrial pickup</h2>
             <p>Direct-plant valuation, calibrated digital weighment, and four-copy Form-6 documentation.</p>
           </div>
-          <a className="btn btn--primary btn--xl" href="#pickup">
+          <a className="btn btn--primary btn--xl" href={`${prefix}#pickup`}>
             Request a pickup
             <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
               <path className="m-arrow__stem" d="M1 6h8" />
@@ -18,7 +20,7 @@ export default function Footer() {
         <div className="closing__links">
           <div className="grid">
             <div className="span-4 stack-4">
-              <a className="nav__logo" href="#top">
+              <a className="nav__logo" href={isSubpage ? '/' : '#top'}>
                 <img className="brand-logo" src="/assets/logo.png" alt="ECOSAVE RECYCLERS" width="180" height="64" />
               </a>
               <p className="footer__lede">
@@ -28,17 +30,17 @@ export default function Footer() {
             <div className="span-2 footer__col">
               <h3>Services</h3>
               <ul>
-                <li><a href="#services">E-waste pickup</a></li>
-                <li><a href="#data-security">HDD destruction</a></li>
-                <li><a href="#compliance">EPR compliance</a></li>
+                <li><a href={`${prefix}#services`}>E-waste pickup</a></li>
+                <li><a href={`${prefix}#data-security`}>HDD destruction</a></li>
+                <li><a href={`${prefix}#compliance`}>EPR compliance</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Facility</h3>
               <ul>
-                <li><a href="#process">12-step process</a></li>
-                <li><a href="#machinery">Plant machinery</a></li>
-                <li><a href="#compliance">11-register system</a></li>
+                <li><a href={`${prefix}#process`}>12-step process</a></li>
+                <li><a href={`${prefix}#machinery`}>Plant machinery</a></li>
+                <li><a href={`${prefix}#compliance`}>11-register system</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
@@ -54,7 +56,7 @@ export default function Footer() {
               <ul>
                 <li><a href="tel:+919978688663">+91 99786 88663</a></li>
                 <li><a href="mailto:ecosaverecyclers@gmail.com">Email plant</a></li>
-                <li><a href="#pickup">Pickup form</a></li>
+                <li><a href={`${prefix}#pickup`}>Pickup form</a></li>
               </ul>
             </div>
           </div>

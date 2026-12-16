@@ -1,8 +1,51 @@
+import { useState } from 'react';
 import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import ActionBar from '../components/ActionBar';
 
 export default function HomePage() {
+  const [preparedLinks, setPreparedLinks] = useState(null);
+
+  function handlePickupSubmit(e) {
+    const form = e.currentTarget;
+    const fields = [...form.elements].filter(
+      (el) => el.matches('input, select, textarea') && !/^(hidden|submit|button|reset|image)$/.test(el.type)
+    );
+    if (fields.some((el) => !el.checkValidity())) {
+      setPreparedLinks(null);
+      return;
+    }
+
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const category = String(data.get('category') || '').trim();
+    const details = String(data.get('details') || '').trim();
+
+    const summary = [
+      'E-Waste Pickup & Valuation Request',
+      `Name & Company: ${name}`,
+      `Phone / WhatsApp: ${phone}`,
+      `Official Email: ${email}`,
+      `Category: ${category}`,
+      `Location & Approx. Qty: ${details}`,
+    ].join('\n');
+
+    const mailtoUrl = `mailto:ecosaverecyclers@gmail.com?subject=${encodeURIComponent(
+      `Pickup Request: ${category} - ${name}`
+    )}&body=${encodeURIComponent(summary)}`;
+    const whatsappUrl = `https://wa.me/919978688663?text=${encodeURIComponent(summary)}`;
+
+    setPreparedLinks({ mailtoUrl, whatsappUrl });
+
+    const status = form.querySelector('[data-form-status]');
+    if (status) {
+      status.textContent = 'Pickup details ready. Send via WhatsApp or your email app below.';
+    }
+  }
   return (
     <>
       <Head>
@@ -446,10 +489,10 @@ export default function HomePage() {
                 <form
                   className="form"
                   action="mailto:ecosaverecyclers@gmail.com"
-                  method="post"
-                  encType="text/plain"
+                  method="get"
                   data-endpoint=""
                   data-sent="Your pickup request is ready. Our team responds within 24 hours."
+                  onSubmit={handlePickupSubmit}
                   noValidate
                 >
                   <div className="field">
@@ -500,6 +543,22 @@ export default function HomePage() {
                     <button className="btn btn--primary" type="submit">Request a pickup</button>
                   </div>
                   <p className="form__status" role="status" data-form-status=""></p>
+                  {preparedLinks && (
+                    <div className="form__fallback">
+                      <p className="form__fallback-note">Choose how to send your request to our Panoli GIDC desk:</p>
+                      <a
+                        className="btn btn--primary"
+                        href={preparedLinks.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Send via WhatsApp
+                      </a>
+                      <a className="btn btn--secondary" href={preparedLinks.mailtoUrl}>
+                        Open Email App
+                      </a>
+                    </div>
+                  )}
                 </form>
               </div>
             </div>
@@ -520,9 +579,7 @@ export default function HomePage() {
 
       <Footer />
 
-      <nav className="actionbar" aria-label="Quick actions">
-        <a className="btn btn--primary" href="#pickup">Request a pickup</a>
-      </nav>
+      <ActionBar />
     </>
   );
 }

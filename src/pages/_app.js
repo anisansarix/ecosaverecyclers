@@ -26,6 +26,27 @@ export default function App({ Component, pageProps }) {
       await loadScript('/assets/motion/motion.js');
       if (cancelled) return;
       await loadScript('/assets/layout/layout.js');
+      if (cancelled) return;
+
+      // Re-align hash navigation after dynamic moments (e.g. photo-chapters) expand document height
+      const hash = window.location.hash;
+      if (hash && hash.length > 1) {
+        const alignHash = () => {
+          const target = document.getElementById(hash.slice(1));
+          if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        };
+        if (document.documentElement.dataset.ready === '1') {
+          requestAnimationFrame(alignHash);
+        } else {
+          const obs = new MutationObserver(() => {
+            if (document.documentElement.dataset.ready === '1') {
+              obs.disconnect();
+              requestAnimationFrame(alignHash);
+            }
+          });
+          obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ready'] });
+        }
+      }
     }
     boot();
     return () => {

@@ -44,17 +44,35 @@ export default function Document() {
           #machinery .panel { --p-h: 260px; }
           #machinery .panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
           #pickup .form-panel { background: var(--surface); padding: var(--s-6); border-radius: var(--r-lg); margin-top: var(--s-5); }
+          .form__fallback { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+          .form__fallback-note { width: 100%; font-size: var(--t-small); color: var(--muted); margin: 0; }
+          @media (min-width: 1280px) {
+            main > :is(section, .section):not(.hero, .section--hero, [data-moment]),
+            footer.closing {
+              height: auto;
+              min-height: calc(var(--h, 1) * 100vh);
+              min-height: calc(var(--h, 1) * 100svh);
+            }
+            main > :is(section, .section):not(.hero, .section--hero, [data-moment]) > :is(.wrap, .container),
+            footer.closing > .wrap {
+              height: auto;
+            }
+          }
           @media (min-width: 640px) and (max-width: 1023px) {
             #services, #data-security, #machinery, #compliance, #faq, #pickup { --h: 2; }
             .split-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-6); }
           }
           @media (max-width: 639px) {
-            .nav__logo { font-size: 16px; }
-            .nav__logo .brand-logo { height: 32px; }
+            main > :is(section, .section):not(.hero, .section--hero),
+            footer.closing {
+              min-height: 0;
+            }
+            .nav:not(.is-open) .nav__actions { display: none; }
+            .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+            .nav__logo { font-size: 15px; gap: 6px; }
+            .nav__logo .brand-logo { height: 30px; }
             .hero__media { min-height: 200px; }
             .split-photo { height: auto; aspect-ratio: 16 / 10; margin-top: var(--s-5); }
-            #machinery { --hm: 2; }
-            #pickup { --hm: 2; }
             #machinery .panel { --p-h: 160px; }
             #pickup .form-panel { padding: var(--s-5); margin-top: var(--s-4); }
           }
