@@ -20,8 +20,11 @@ export default function Footer({ isSubpage = false }) {
         <div className="closing__links">
           <div className="grid">
             <div className="span-4 stack-4">
-              <a className="nav__logo" href={isSubpage ? '/' : '#top'}>
-                <img className="brand-logo" src="/assets/logo.png" alt="ECOSAVE RECYCLERS" width="180" height="64" />
+              <a className="nav__logo footer__brand" href={isSubpage ? '/' : '#top'}>
+                <span className="footer__mark" aria-hidden="true">
+                  <img src="/assets/logo-mark.png" alt="" width="32" height="26" />
+                </span>
+                <span className="footer__wordmark">ECOSAVE RECYCLERS</span>
               </a>
               <p className="footer__lede">
                 Waste Today. Resource Tomorrow. GPCB &amp; CPCB authorized e-waste and cable recycling plant at Panoli GIDC.
@@ -62,11 +65,11 @@ export default function Footer({ isSubpage = false }) {
             </div>
           </div>
           <div className="footer__legal">
-            <span>
-              &copy; 2026 ECOSAVE RECYCLERS. All Rights Reserved. &nbsp;{' '}
-              <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a>
-            </span>
-            <div className="socials"></div>
+            <span>&copy; 2026 ECOSAVE RECYCLERS. All Rights Reserved.</span>
+            <div className="footer__legal-links">
+              <a href="/privacy/">Privacy</a>
+              <a href="/terms/">Terms</a>
+            </div>
           </div>
         </div>
       </div>

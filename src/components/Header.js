@@ -55,8 +55,16 @@ export default function Header({ isSubpage = false }) {
       }
     );
 
+    const onScroll = () => {
+      if (window.scrollY < 160) setActiveHref('');
+    };
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [isSubpage]);
 
   const linkClass = (href) => `nav__link${!isSubpage && activeHref === href ? ' is-current' : ''}`;
@@ -122,6 +130,9 @@ export default function Header({ isSubpage = false }) {
                         className="frame__img"
                         src="/images/plant-line.jpg"
                         alt="Indoor mechanical e-waste shredding and air pollution control line"
+                        width="1317"
+                        height="640"
+                        loading="lazy"
                       />
                     </div>
                     <span className="t-card">Panoli GIDC Plant</span>

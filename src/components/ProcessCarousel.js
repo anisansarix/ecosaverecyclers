@@ -72,7 +72,7 @@ export default function ProcessCarousel() {
 
   return (
     <section
-      className="section pcar"
+      className="section pcar ground-inverse"
       id="process"
       aria-labelledby="process-h"
       aria-roledescription="carousel"

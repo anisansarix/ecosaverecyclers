@@ -9,6 +9,7 @@ export default function MachineryCatalogue() {
   const [showAllSections, setShowAllSections] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const dialogRef = useRef(null);
+  const tabRefs = useRef([]);
 
   const countsByCategory = useMemo(() => {
     const counts = {};
@@ -58,10 +59,12 @@ export default function MachineryCatalogue() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex]);
 
-  function handleSelectTab(categoryId) {
+  function handleSelectTab(categoryId, index) {
     setShowAllSections(false);
     setActiveTab(categoryId);
     setExpanded(false);
+    const tabEl = tabRefs.current[index];
+    tabEl?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function handleToggleAllSections() {
@@ -84,10 +87,43 @@ export default function MachineryCatalogue() {
     });
   }
 
-  function handleDialogBackdropClick(e) {
-    if (e.target === dialogRef.current) {
-      setSelectedIndex(null);
-    }
+  function handleTabKeyDown(e, index) {
+    const count = MACHINERY_CATEGORIES.length;
+    let nextIndex = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = count - 1;
+    if (nextIndex === null) return;
+    e.preventDefault();
+    const targetCategory = MACHINERY_CATEGORIES[nextIndex];
+    handleSelectTab(targetCategory.id, nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  }
+
+  function handleDialogPointerDown(e) {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const outside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom;
+    dialog.dataset.pressedOutside = outside ? '1' : '0';
+  }
+
+  function handleDialogPointerUp(e) {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.dataset.pressedOutside !== '1') return;
+    dialog.dataset.pressedOutside = '0';
+    const rect = dialog.getBoundingClientRect();
+    const outside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom;
+    if (outside) setSelectedIndex(null);
   }
 
   return (
@@ -108,21 +144,25 @@ export default function MachineryCatalogue() {
 
           <div className="mcat__toolbar">
             <div className="mcat__filters" role="tablist" aria-label="Machinery categories">
-              {MACHINERY_CATEGORIES.map((category) => {
+              {MACHINERY_CATEGORIES.map((category, index) => {
                 const isSelected = !showAllSections && activeTab === category.id;
+                const shortLabel = category.label.replace(' Equipment', '').replace(' Machinery', '');
                 return (
                   <button
                     key={category.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     id={`mcat-tab-${category.id}`}
                     type="button"
                     role="tab"
+                    tabIndex={isSelected || (showAllSections && index === 0) ? 0 : -1}
                     aria-selected={isSelected}
-                    aria-controls={`mcat-panel-${category.id}`}
                     className={`mcat__filter ${isSelected ? 'is-active' : ''}`}
-                    onClick={() => handleSelectTab(category.id)}
+                    onClick={() => handleSelectTab(category.id, index)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
                   >
-                    {category.label.replace(' Equipment', '').replace(' Machinery', '')}{' '}
-                    <span>{countsByCategory[category.id] || 0}</span>
+                    {shortLabel} <span>{countsByCategory[category.id] || 0}</span>
                   </button>
                 );
               })}
@@ -173,7 +213,7 @@ export default function MachineryCatalogue() {
                         onClick={() => openItem(item.number)}
                         aria-label={`Inspect ${item.number}. ${item.name}`}
                       >
-                        <div className={`mcat__media ${!item.image ? 'mcat__media--placeholder' : ''}`}>
+                        <div className={`mcat__media ${!item.image ? 'mcat__media--numbered' : ''}`}>
                           {item.image ? (
                             <img
                               src={item.image}
@@ -183,13 +223,11 @@ export default function MachineryCatalogue() {
                               loading="lazy"
                             />
                           ) : (
-                            <div className="mcat__placeholder" aria-hidden="true">
-                              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
-                                <rect x="3" y="4" width="18" height="16" rx="2" />
-                                <circle cx="8.5" cy="9.5" r="1.5" />
-                                <path d="M21 15l-4.5-4.5L9 18" />
-                              </svg>
-                              <span className="mcat__placeholder-label">Studio photo queued</span>
+                            <div className="mcat__tile" aria-hidden="true">
+                              <span className="mcat__tile-cat">
+                                {category.label.replace(' Equipment', '').replace(' Machinery', '')}
+                              </span>
+                              <span className="mcat__tile-num">{item.number}</span>
                             </div>
                           )}
                         </div>
@@ -197,7 +235,7 @@ export default function MachineryCatalogue() {
                           <div className="mcat__meta">
                             <span className="mcat__num">{item.number}</span>
                             <span className="mcat__zoom" aria-hidden="true">
-                              {item.image ? 'Inspect' : 'Details'}
+                              Details
                             </span>
                           </div>
                           <h4 className="mcat__name">{item.name}</h4>
@@ -237,9 +275,11 @@ export default function MachineryCatalogue() {
       <dialog
         ref={dialogRef}
         className="mcat-dialog"
+        closedby="any"
         aria-labelledby="mcat-dialog-title"
         onClose={() => setSelectedIndex(null)}
-        onClick={handleDialogBackdropClick}
+        onPointerDown={handleDialogPointerDown}
+        onPointerUp={handleDialogPointerUp}
       >
         {selectedItem && (
           <div className="mcat-dialog__panel">
@@ -267,7 +307,7 @@ export default function MachineryCatalogue() {
               </button>
             </div>
 
-            <div className={`mcat-dialog__media ${!selectedItem.image ? 'mcat-dialog__media--placeholder' : ''}`}>
+            <div className={`mcat-dialog__media ${!selectedItem.image ? 'mcat-dialog__media--numbered' : ''}`}>
               {selectedItem.image ? (
                 <img
                   src={selectedItem.image}
@@ -276,13 +316,11 @@ export default function MachineryCatalogue() {
                   height="864"
                 />
               ) : (
-                <div className="mcat__placeholder mcat__placeholder--lg">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
-                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                    <circle cx="8.5" cy="9.5" r="1.5" />
-                    <path d="M21 15l-4.5-4.5L9 18" />
-                  </svg>
-                  <span className="mcat__placeholder-label">Studio photograph queued for generation</span>
+                <div className="mcat__tile mcat__tile--lg" aria-hidden="true">
+                  <span className="mcat__tile-cat">
+                    {selectedCategory?.label.replace(' Equipment', '').replace(' Machinery', '')}
+                  </span>
+                  <span className="mcat__tile-num">{selectedItem.number}</span>
                 </div>
               )}
             </div>
