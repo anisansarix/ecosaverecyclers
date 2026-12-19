@@ -3,6 +3,8 @@ import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ActionBar from '../components/ActionBar';
+import ProcessCarousel from '../components/ProcessCarousel';
+import MachineryCatalogue from '../components/MachineryCatalogue';
 
 export default function HomePage() {
   const [preparedLinks, setPreparedLinks] = useState(null);
@@ -173,153 +175,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="process" data-moment="photo-chapters" aria-labelledby="process-h">
-          <div className="wrap mo-ph">
-            <div className="mo-ph__head">
-              <h2 id="process-h">Twelve steps from pickup to recovery</h2>
-              <p>
-                Every consignment is weighed, dismantled under suction hoods, separated by metal grade, and documented
-                with Form-6 manifests.
-              </p>
-            </div>
-            <ol className="mo-ph__list">
-              <li className="mo-ph__ch">
-                <figure className="mo-ph__pic">
-                  <img
-                    src="/images/indoor-process.jpg"
-                    alt="Complete indoor e-waste recycling line at ECOSAVE RECYCLERS"
-                    width="1344"
-                    height="756"
-                    data-source="client"
-                    data-subject="Indoor recycling line"
-                  />
-                </figure>
-                <h3>01–03 · Collection, weighment, and sorting</h3>
-                <p>
-                  Doorstep industrial pickup within 48 hours, verified on our 1–2 ton digital scale and weighbridge, then
-                  sorted by scrap category.
-                </p>
-              </li>
-              <li className="mo-ph__ch">
-                <figure className="mo-ph__pic">
-                  <img
-                    src="/images/feeding-conveyor.jpg"
-                    alt="Inclined orange feeding conveyor leading into the primary shredder"
-                    width="1344"
-                    height="756"
-                    data-source="client"
-                    data-subject="Feeding conveyor system"
-                  />
-                </figure>
-                <h3>04–06 · Dismantling and shredding</h3>
-                <p>
-                  Controlled manual disassembly on suction-hood tables separates PCBs, cables, and HDDs before 150
-                  kg/hr mechanical shredding.
-                </p>
-              </li>
-              <li className="mo-ph__ch">
-                <figure className="mo-ph__pic">
-                  <img
-                    src="/images/eddy-separator.jpg"
-                    alt="Eddy current separator for non-ferrous copper and aluminum recovery"
-                    width="1344"
-                    height="756"
-                    data-source="client"
-                    data-subject="Eddy current separator"
-                  />
-                </figure>
-                <h3>07–09 · Magnetic, density, and eddy separation</h3>
-                <p>
-                  Automated magnetic, specific-gravity, and eddy current separators extract ferrous and non-ferrous
-                  metals at 120 kg/hr.
-                </p>
-              </li>
-              <li className="mo-ph__ch">
-                <figure className="mo-ph__pic">
-                  <img
-                    src="/images/plant-diagram.jpg"
-                    alt="Isometric diagram of the seven zones inside ECOSAVE RECYCLERS Panoli GIDC plant"
-                    width="1344"
-                    height="756"
-                    data-source="client"
-                    data-subject="Plant process layout diagram"
-                  />
-                </figure>
-                <h3>10–12 · Quality check, baling, and dispatch</h3>
-                <p>
-                  Recovered metals undergo purity inspection, hydraulic press compaction at 1–2 ton/day, and authorized
-                  downstream dispatch.
-                </p>
-              </li>
-            </ol>
-          </div>
-        </section>
+        <ProcessCarousel />
 
-        <section className="section ground-surface" id="data-security" aria-labelledby="security-h">
-          <div className="wrap grid grid--top">
-            <div className="span-5">
-              <div className="section-head">
-                <h2 id="security-h">
-                  Physical hard drive destruction. <span className="muted">Zero-breach chain of custody.</span>
-                </h2>
-              </div>
-              <ul className="rows">
-                <li>
-                  <span className="rows__name">
-                    01 · Secure isolation at source
-                    <small>HDDs and SSDs separated under supervisor oversight</small>
-                  </span>
-                  <span className="rows__value">On-site</span>
-                </li>
-                <li>
-                  <span className="rows__name">
-                    02 · Serial number logging
-                    <small>Every storage drive recorded before transit</small>
-                  </span>
-                  <span className="rows__value">100% logged</span>
-                </li>
-                <li>
-                  <span className="rows__name">
-                    03 · Tamper-safe reverse logistics
-                    <small>Locked, GPS-tracked transport to Panoli GIDC</small>
-                  </span>
-                  <span className="rows__value">Direct</span>
-                </li>
-                <li>
-                  <span className="rows__name">
-                    04 · Mechanical HDD crushing
-                    <small>Drives punctured and shattered in our HDD Breaker</small>
-                  </span>
-                  <span className="rows__value">In-house</span>
-                </li>
-                <li>
-                  <span className="rows__name">
-                    05 · Witnessed video proof
-                    <small>Live witnessing or time-stamped video audit records</small>
-                  </span>
-                  <span className="rows__value">Audit-ready</span>
-                </li>
-              </ul>
-            </div>
-            <div className="span-6 start-7">
-              <div className="split-photo">
-                <img
-                  src="/images/hdd-breaker.jpg"
-                  alt="Heavy-duty in-house mechanical Hard Disk Drive Breaker with safety enclosure"
-                  loading="lazy"
-                  data-source="client"
-                  data-subject="Hard Disk Drive Breaker"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        <MachineryCatalogue />
 
         <section className="section" id="machinery" aria-labelledby="machinery-h">
           <div className="wrap">
             <div className="section-head">
               <h2 id="machinery-h">
-                Three processing systems at Panoli GIDC. <span className="muted">Engineered to CPCB guidelines.</span>
+                Three processing systems. <span className="muted">Engineered to CPCB guidelines.</span>
               </h2>
             </div>
             <div className="grid">
@@ -359,7 +223,7 @@ export default function HomePage() {
               </article>
               <article className="card card--open span-4">
                 <span className="step-num">03</span>
-                <h3 className="t-card">Cyclone and bag filter dust control</h3>
+                <h3 className="t-card">Cyclone dust collector (1200–2000 CFM)</h3>
                 <p className="t-body">
                   1200–2000 CFM dust collector, cyclone separator, and multi-bag filter operating with 0.00 KLD
                   wastewater.
@@ -375,6 +239,11 @@ export default function HomePage() {
                 </div>
               </article>
             </div>
+            <div className="btn-row" style={{ marginTop: 'var(--s-6)' }}>
+              <a className="btn btn--secondary" href="#machinery-catalogue">
+                Browse all 30 machinery units
+              </a>
+            </div>
           </div>
         </section>
 
@@ -383,7 +252,7 @@ export default function HomePage() {
             <div className="span-5">
               <div className="section-head">
                 <h2 id="compliance-h">
-                  Statutory compliance and corporate AMCs. <span className="muted">11-register audit tracking.</span>
+                  Compliance and AMCs. <span className="muted">11-register audit logs.</span>
                 </h2>
               </div>
               <ul className="rows">
@@ -431,14 +300,83 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="faq" aria-labelledby="faq-h">
+        <section className="section about-section" id="about" aria-labelledby="about-h">
+          <img
+            className="about-watermark"
+            src="/assets/logo-mark.png"
+            alt=""
+            aria-hidden="true"
+            width="738"
+            height="606"
+          />
+          <div className="wrap grid grid--top">
+            <div className="span-5">
+              <div className="section-head">
+                <p className="mcat__kicker">About Us · Panoli GIDC, Ankleshwar</p>
+                <h2 id="about-h">
+                  About us. <span className="muted">Panoli GIDC plant.</span>
+                </h2>
+              </div>
+              <div className="about-copy">
+                <p className="t-body">
+                  ECOSAVE RECYCLERS is a GPCB and CPCB authorized e-waste and cable recycling plant on
+                  Road No. 10, Panoli GIDC, Ankleshwar, Gujarat. We collect, weigh, dismantle, and
+                  recover electronic waste for factories, IT offices, and PIBOs across Gujarat under
+                  one statutory permit.
+                </p>
+                <p className="t-body">
+                  Every consignment follows documented chain-of-custody handling—calibrated digital
+                  weighment, suction-hood manual dismantling, mechanical shredding and separation, air
+                  pollution control, and four-copy Form-6 manifests ready for regulatory and ESG
+                  audits.
+                </p>
+              </div>
+              <dl className="about-facts">
+                <div>
+                  <dt>Authorized capacity</dt>
+                  <dd>65 MT/month (780 MTPA)</dd>
+                </div>
+                <div>
+                  <dt>GPCB CCA (to 20/10/2031)</dt>
+                  <dd>AWH-106289</dd>
+                </div>
+                <div>
+                  <dt>Form-6 receiver auth.</dt>
+                  <dd>AWH-141565</dd>
+                </div>
+                <div>
+                  <dt>Process wastewater</dt>
+                  <dd>0.00 KLD (100% ZLD)</dd>
+                </div>
+              </dl>
+              <div className="btn-row" style={{ marginTop: 'var(--s-6)' }}>
+                <a className="btn btn--secondary" href="#pickup">Request a pickup</a>
+              </div>
+            </div>
+            <div className="span-6 start-7">
+              <div className="split-photo">
+                <img
+                  src="/images/plant-line.jpg"
+                  alt="Full indoor e-waste recycling line at ECOSAVE RECYCLERS in Panoli GIDC showing shredding, separation, dust collection, and baling"
+                  loading="lazy"
+                  data-source="client"
+                  data-subject="Panoli GIDC complete recycling line"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section ground-surface" id="faq" aria-labelledby="faq-h">
           <div className="wrap grid grid--top">
             <div className="span-5">
               <div className="section-head">
                 <h2 id="faq-h">Questions</h2>
                 <p>Permits, compliance records, hard drive destruction, and pickup turnaround.</p>
               </div>
-              <a className="link" href="#pickup">Request a pickup</a>
+              <div className="btn-row">
+                <a className="btn btn--secondary" href="#compliance">See compliance records</a>
+              </div>
             </div>
             <div className="span-6 start-7">
               <dl className="faq">
@@ -457,7 +395,7 @@ export default function HomePage() {
                   </dd>
                 </div>
                 <div className="faq__item">
-                  <dt><h3>Mechanical HDD breaker data safety</h3></dt>
+                  <dt><h3>Mechanical HDD breaker e-waste data safety</h3></dt>
                   <dd>
                     Data-bearing drives are isolated at pickup and physically crushed on-site or at our plant using our
                     HDD Breaker, with live witnessing or time-stamped video proof.
@@ -475,7 +413,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section ground-surface" id="pickup" aria-labelledby="pickup-h">
+        <section className="section" id="pickup" aria-labelledby="pickup-h">
           <div className="wrap grid grid--top">
             <div className="span-5">
               <div className="section-head">
@@ -533,14 +471,14 @@ export default function HomePage() {
                     <p className="field__error" id="f-category-err" hidden>Select an e-waste category.</p>
                   </div>
                   <div className="field">
-                    <label htmlFor="f-details">City / GIDC location and approx. quantity (Kg / MT)</label>
+                    <label htmlFor="f-details">City, GIDC estate, and material notes</label>
                     <input id="f-details" name="details" type="text" autoComplete="off" required aria-describedby="f-details-err" />
                     <p className="field__error" id="f-details-err" hidden>
-                      Write your location and approximate quantity in Kg or MT.
+                      Write your location and approximate weight in Kg or MT.
                     </p>
                   </div>
                   <div className="btn-row">
-                    <button className="btn btn--primary" type="submit">Request a pickup</button>
+                    <button className="btn btn--primary" type="submit">Send pickup request</button>
                   </div>
                   <p className="form__status" role="status" data-form-status=""></p>
                   {preparedLinks && (

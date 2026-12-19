@@ -31,13 +31,14 @@ export default function Footer({ isSubpage = false }) {
               <h3>Services</h3>
               <ul>
                 <li><a href={`${prefix}#services`}>E-waste pickup</a></li>
-                <li><a href={`${prefix}#data-security`}>HDD destruction</a></li>
+                <li><a href={`${prefix}#machinery-catalogue`}>Machinery guide</a></li>
                 <li><a href={`${prefix}#compliance`}>EPR compliance</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Facility</h3>
               <ul>
+                <li><a href={`${prefix}#about`}>About us</a></li>
                 <li><a href={`${prefix}#process`}>12-step process</a></li>
                 <li><a href={`${prefix}#machinery`}>Plant machinery</a></li>
                 <li><a href={`${prefix}#compliance`}>11-register system</a></li>

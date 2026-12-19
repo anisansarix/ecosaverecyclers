@@ -61,34 +61,18 @@ export default function (root, opts, lib) {
   stage.className = 'mo-ph__stage';
   const panel = document.createElement('div');
   panel.className = 'mo-ph__panel';
-  const progress = document.createElement('div');
-  progress.className = 'mo-ph__progress';
-  progress.setAttribute('aria-hidden', 'true');
   const count = document.createElement('p');
   count.className = 'mo-ph__count';
-  const dotsWrap = document.createElement('div');
-  dotsWrap.className = 'mo-ph__dots';
-  const dots = chapters.map(() => {
-    const d = document.createElement('span');
-    d.className = 'mo-ph__dot';
-    dotsWrap.append(d);
-    return d;
-  });
-  const hint = document.createElement('span');
-  hint.className = 'mo-ph__hint';
-  hint.textContent = 'Scroll for steps';
-  progress.append(count, dotsWrap, hint);
-  panel.append(progress);
+  count.setAttribute('aria-hidden', 'true');
+  panel.append(count);
   const pad = v => String(v).padStart(2, '0');
   let live = false, scrubber = null, on = -1;
-  const fits = () => !lib.reduced() && innerHeight >= 600 && innerWidth >= 768;
+  const fits = () => !lib.reduced() && innerHeight >= 600;
   const show = k => {
     if (k === on) return;
     on = k;
     chapters.forEach((c, i) => c.classList.toggle('is-on', i === k));
-    dots.forEach((d, i) => d.classList.toggle('is-on', i === k));
     count.textContent = `${pad(k + 1)} / ${pad(n)}`;
-    hint.textContent = k === n - 1 ? 'Continue scrolling' : 'Scroll for next';
   };
   // p 0-1 over the held screens: chapter k owns [k/n, (k+1)/n). Its photograph is uncovered over the
   // 45% of a share that straddles that boundary, then holds; the words change half way through the wipe.
