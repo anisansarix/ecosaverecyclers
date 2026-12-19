@@ -470,9 +470,16 @@ export default function HomePage() {
                     </select>
                     <p className="field__error" id="f-category-err" hidden>Select an e-waste category.</p>
                   </div>
-                  <div className="field">
+                  <div className="field field--full">
                     <label htmlFor="f-details">City, GIDC estate, and material notes</label>
-                    <input id="f-details" name="details" type="text" autoComplete="off" required aria-describedby="f-details-err" />
+                    <textarea
+                      id="f-details"
+                      name="details"
+                      rows={4}
+                      autoComplete="off"
+                      required
+                      aria-describedby="f-details-err"
+                    />
                     <p className="field__error" id="f-details-err" hidden>
                       Write your location and approximate weight in Kg or MT.
                     </p>
@@ -501,14 +508,31 @@ export default function HomePage() {
               </div>
             </div>
             <div className="span-6 start-7">
-              <div className="split-photo">
-                <img
-                  src="/images/shredder-unit.jpg"
-                  alt="Industrial e-waste shredder with overhead green suction hood"
-                  loading="lazy"
-                  data-source="client"
-                  data-subject="Industrial e-waste shredder"
-                />
+              <div className="map-card">
+                <div className="map-card__frame">
+                  <iframe
+                    src="https://maps.google.com/maps?q=Plot+No.+C1B-1020,+Road+No-10,+GIDC+Panoli,+Panoli,+Ankleshwar,+Bharuch,+Gujarat+394115&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    title="Google Map showing ECOSAVE RECYCLERS at Plot No. C1B-1020, Road No-10, GIDC Panoli, Bharuch, Gujarat 394115"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="map-card__meta">
+                  <p className="map-card__label">Plant location</p>
+                  <address className="map-card__address">
+                    Plot No. C1B-1020, Road No-10, GIDC Panoli, Village: Panoli, Tal: Ankleshvar,
+                    District- Bharuch, Gujarat - 394115
+                  </address>
+                  <a
+                    className="btn btn--secondary map-card__link"
+                    href="https://www.google.com/maps/search/?api=1&query=Plot+No.+C1B-1020,+Road+No-10,+GIDC+Panoli,+Panoli,+Ankleshwar,+Bharuch,+Gujarat+394115"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
             </div>
           </div>

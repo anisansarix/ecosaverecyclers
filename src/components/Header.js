@@ -71,15 +71,15 @@ export default function Header({ isSubpage = false }) {
             className="brand-mark"
             src="/assets/logo-mark.png"
             alt=""
-            width="44"
-            height="36"
+            width="51"
+            height="42"
           />
           <img
             className="brand-logo"
             src="/assets/ECOSAVE%20RECYCLERS.png"
             alt="ECOSAVE RECYCLERS"
-            width="164"
-            height="26"
+            width="208"
+            height="33"
           />
         </a>
         <nav className="nav__links" aria-label="Main">

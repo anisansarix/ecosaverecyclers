@@ -35,8 +35,8 @@ export default function Document() {
           }
           #__next { display: contents; }
           .nav__logo { white-space: nowrap; max-width: 100%; display: inline-flex; align-items: center; gap: 8px; }
-          .nav__logo .brand-mark { height: 36px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
-          .nav__logo .brand-logo { height: 26px; width: auto; max-width: 100%; display: block; object-fit: contain; flex-shrink: 0; }
+          .nav__logo .brand-mark { height: 42px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+          .nav__logo .brand-logo { height: 33px; width: auto; max-width: 100%; display: block; object-fit: contain; flex-shrink: 0; }
           .footer .nav__logo .brand-logo { height: 64px; width: auto; background: #ffffff; padding: 6px 12px; border-radius: var(--r-sm); }
           .nav__link { position: relative; transition: color var(--dur) var(--ease); }
           .nav__link.is-current { color: var(--ink); font-weight: 500; }
@@ -50,6 +50,15 @@ export default function Document() {
           #machinery .panel { --p-h: 260px; }
           #machinery .panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
           #pickup .form-panel { background: var(--surface); padding: var(--s-6); border-radius: var(--r-lg); margin-top: var(--s-5); }
+          #pickup .field--full { grid-column: 1 / -1; }
+          #pickup textarea { width: 100%; min-height: 124px; resize: vertical; line-height: 1.5; padding: 12px 14px; font-family: inherit; font-size: var(--t-body); }
+          .map-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); height: 100%; }
+          .map-card__frame { position: relative; width: 100%; flex: 1 1 380px; min-height: 360px; background: #e8ecef; }
+          .map-card__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+          .map-card__meta { padding: var(--s-5) var(--s-6); display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); background: #ffffff; }
+          .map-card__label { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0; }
+          .map-card__address { font-style: normal; font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 56ch; }
+          html[data-buttons="block"] .map-card__link { align-self: flex-start; padding-inline-start: 0; border-inline-start-width: 0; margin-top: 4px; }
           .form__fallback { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
           .form__fallback-note { width: 100%; font-size: var(--t-small); color: var(--muted); margin: 0; }
 
@@ -167,8 +176,8 @@ export default function Document() {
           }
           @media (min-width: 1024px) and (max-width: 1279px) {
             .nav--centre .nav__bar { gap: 16px; }
-            .nav__logo .brand-mark { height: 30px; }
-            .nav__logo .brand-logo { height: 20px; }
+            .nav__logo .brand-mark { height: 32px; }
+            .nav__logo .brand-logo { height: 23px; }
             .nav__links .nav__link { padding-inline: 10px; font-size: 14px; }
           }
           @media (min-width: 1280px) {
@@ -191,8 +200,8 @@ export default function Document() {
             .mcat__filter { min-height: 44px; }
             .mcat__group-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s-2); }
             .mcat__group-summary { justify-self: start; }
-            .nav__logo .brand-mark { height: 32px; }
-            .nav__logo .brand-logo { height: 22px; }
+            .nav__logo .brand-mark { height: 36px; }
+            .nav__logo .brand-logo { height: 26px; }
           }
           @media (min-width: 640px) and (max-width: 1023px) {
             #services, #machinery, #compliance, #about, #faq, #pickup { --h: 2; }
@@ -204,8 +213,10 @@ export default function Document() {
             .nav--centre .nav__bar { display: flex; justify-content: space-between; }
             .nav:not(.is-open) .nav__toggle { margin-left: auto; }
             .nav__logo { gap: 6px; }
-            .nav__logo .brand-mark { height: 28px; }
-            .nav__logo .brand-logo { height: 18px; }
+            .nav__logo .brand-mark { height: 32px; }
+            .nav__logo .brand-logo { height: 22px; }
+            .map-card__frame { min-height: 280px; }
+            .map-card__meta { padding: var(--s-4) var(--s-5); }
             .hero__media { min-height: 210px; }
             .split-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-5); }
             .mcat__card-btn:hover { transform: none; }
