@@ -120,7 +120,7 @@ export default function Header({ isSubpage = false }) {
                   </div>
                   <div className="menu-col span-3">
                     <p className="t-label">Catalogue and EPR</p>
-                    <a href="#machinery-catalogue">Machinery guide<span>30 facility systems and units</span></a>
+                    <a href="#machinery-catalogue">Machinery guide<span>18 documented systems and units</span></a>
                     <a href="#compliance">Compliance and AMCs<span>CPCB portal target fulfillment</span></a>
                     <a href="#compliance">Corporate rate contracts<span>1, 3, and 5-year agreements</span></a>
                   </div>

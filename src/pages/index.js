@@ -302,7 +302,7 @@ export default function HomePage() {
             </div>
             <div className="btn-row section-actions">
               <a className="btn btn--secondary" href="#machinery-catalogue">
-                Browse all 30 machinery units
+                Browse all 18 machinery units
                 <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                   <path className="m-arrow__stem" d="M1 6h8" />
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
@@ -489,7 +489,48 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section ground-base" id="pickup" aria-labelledby="pickup-h">
+        <section className="section ground-base founder-section" id="founder" aria-labelledby="founder-h">
+          <div className="wrap grid grid--top founder-grid">
+            <div className="span-5 founder-media">
+              <div className="founder-portrait">
+                <img
+                  src="/images/founder.jpg"
+                  alt="Founder of ECOSAVE RECYCLERS seated in the Panoli GIDC office in front of the company wall emblem"
+                  width="1200"
+                  height="1000"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div className="span-6 start-7 founder-copy">
+              <div className="section-head">
+                <p className="mcat__kicker">Founder&rsquo;s Message</p>
+                <h2 id="founder-h">
+                  Responsible recycling. <span className="muted">Built on accountability.</span>
+                </h2>
+              </div>
+              <blockquote className="founder-quote">
+                <p>
+                  When we set up ECOSAVE RECYCLERS in Panoli GIDC, our goal was straightforward: give Gujarat&rsquo;s
+                  industries, IT teams, and manufacturers a recycling partner where compliance, safety, and transparent
+                  weighment are part of every single pickup.
+                </p>
+                <p>
+                  Electronic waste contains recoverable metals alongside materials that demand careful handling. From
+                  calibrated doorstep collection and physical hard drive destruction to dust extraction, emission
+                  monitoring, and four-copy Form-6 documentation, our plant is built so every consignment is handled
+                  the right way—turning today&rsquo;s waste into tomorrow&rsquo;s resource.
+                </p>
+              </blockquote>
+              <div className="founder-signoff">
+                <p className="founder-signoff__role">Founder</p>
+                <p className="founder-signoff__org">ECOSAVE RECYCLERS · Panoli GIDC, Ankleshwar</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section ground-surface" id="pickup" aria-labelledby="pickup-h">
           <div className="wrap grid grid--top pickup-grid">
             <div className="span-5">
               <div className="section-head">

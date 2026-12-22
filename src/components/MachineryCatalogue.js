@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MACHINERY_CATEGORIES, MACHINERY_ITEMS } from '../data/machineryCatalogue';
+import {
+  MACHINERY_CATEGORIES_V2 as MACHINERY_CATEGORIES,
+  MACHINERY_ITEMS_V2 as MACHINERY_ITEMS,
+} from '../data/machineryCatalogueV2';
 
 const DEFAULT_VISIBLE_PER_TAB = 6;
 
@@ -135,7 +138,7 @@ export default function MachineryCatalogue() {
       <div className="wrap">
         <div className="mcat__header">
           <div className="mcat__intro">
-            <p className="mcat__kicker">Facility Machinery Catalogue · 30 Equipment Units</p>
+            <p className="mcat__kicker">Facility Machinery Catalogue · {MACHINERY_ITEMS.length} Documented Units</p>
             <h2 id="mcat-h">
               E-waste recycling machinery guide.{' '}
               <span className="muted">Select a category to browse equipment units.</span>
@@ -146,7 +149,7 @@ export default function MachineryCatalogue() {
             <div className="mcat__filters" role="tablist" aria-label="Machinery categories">
               {MACHINERY_CATEGORIES.map((category, index) => {
                 const isSelected = !showAllSections && activeTab === category.id;
-                const shortLabel = category.label.replace(' Equipment', '').replace(' Machinery', '');
+                const shortLabel = category.shortLabel || category.label;
                 return (
                   <button
                     key={category.id}
@@ -184,7 +187,6 @@ export default function MachineryCatalogue() {
             const canCollapse = !showAllSections && allItems.length > DEFAULT_VISIBLE_PER_TAB;
             const visibleItems =
               canCollapse && !expanded ? allItems.slice(0, DEFAULT_VISIBLE_PER_TAB) : allItems;
-            const isTwoUp = category.id === 'weighing';
 
             return (
               <div
@@ -204,7 +206,7 @@ export default function MachineryCatalogue() {
                   <p className="mcat__group-summary">{category.summary}</p>
                 </div>
 
-                <div className={`mcat__grid ${isTwoUp ? 'mcat__grid--two' : ''}`}>
+                <div className="mcat__grid">
                   {visibleItems.map((item) => (
                     <article key={item.number} className="mcat__card">
                       <button
@@ -225,7 +227,7 @@ export default function MachineryCatalogue() {
                           ) : (
                             <div className="mcat__tile" aria-hidden="true">
                               <span className="mcat__tile-cat">
-                                {category.label.replace(' Equipment', '').replace(' Machinery', '')}
+                                {category.shortLabel || category.label}
                               </span>
                               <span className="mcat__tile-num">{item.number}</span>
                             </div>
@@ -240,6 +242,7 @@ export default function MachineryCatalogue() {
                           </div>
                           <h4 className="mcat__name">{item.name}</h4>
                           <p className="mcat__desc">{item.description}</p>
+                          {item.metaBadge && <span className="mcat__badge">{item.metaBadge}</span>}
                         </div>
                       </button>
                     </article>
@@ -255,11 +258,8 @@ export default function MachineryCatalogue() {
                       onClick={() => setExpanded((prev) => !prev)}
                     >
                       {expanded
-                        ? `Show fewer units`
-                        : `Show all ${allItems.length} ${category.label
-                            .replace(' Equipment', '')
-                            .replace(' Machinery', '')
-                            .toLowerCase()} units`}
+                        ? 'Show fewer units'
+                        : `Show all ${allItems.length} ${(category.shortLabel || category.label).toLowerCase()} units`}
                     </button>
                     <span className="mcat__more-note">
                       Showing {visibleItems.length} of {allItems.length}
@@ -307,29 +307,94 @@ export default function MachineryCatalogue() {
               </button>
             </div>
 
-            <div className={`mcat-dialog__media ${!selectedItem.image ? 'mcat-dialog__media--numbered' : ''}`}>
-              {selectedItem.image ? (
-                <img
-                  src={selectedItem.image}
-                  alt={selectedItem.alt}
-                  width="1152"
-                  height="864"
-                />
-              ) : (
-                <div className="mcat__tile mcat__tile--lg" aria-hidden="true">
-                  <span className="mcat__tile-cat">
-                    {selectedCategory?.label.replace(' Equipment', '').replace(' Machinery', '')}
-                  </span>
-                  <span className="mcat__tile-num">{selectedItem.number}</span>
+            <div className="mcat-dialog__scroll">
+              <div className={`mcat-dialog__media ${!selectedItem.image ? 'mcat-dialog__media--numbered' : ''}`}>
+                {selectedItem.image ? (
+                  <img
+                    src={selectedItem.image}
+                    alt={selectedItem.alt}
+                    width="1152"
+                    height="864"
+                  />
+                ) : (
+                  <div className="mcat__tile mcat__tile--lg" aria-hidden="true">
+                    <span className="mcat__tile-cat">
+                      {selectedCategory?.shortLabel || selectedCategory?.label}
+                    </span>
+                    <span className="mcat__tile-num">{selectedItem.number}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="mcat-dialog__details">
+                <div className="mcat-dialog__title-row">
+                  <h3 id="mcat-dialog-title">{selectedItem.name}</h3>
+                  {selectedItem.metaBadge && <span className="mcat__badge">{selectedItem.metaBadge}</span>}
                 </div>
-              )}
+                {selectedItem.purpose && (
+                  <p className="mcat-dialog__detail-line">
+                    <strong>Purpose:</strong> {selectedItem.purpose}
+                  </p>
+                )}
+                {selectedItem.workingProcess?.length > 0 && (
+                  <div className="mcat-dialog__block">
+                    <p className="mcat-dialog__subhead">Working Process</p>
+                    <ul className="mcat-dialog__list">
+                      {selectedItem.workingProcess.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {selectedItem.stackTable?.length > 0 && (
+                  <div className="mcat-dialog__block">
+                    <p className="mcat-dialog__subhead">GPCB CCA Reference – Process Emission Stacks</p>
+                    <div className="mcat-stack-wrap">
+                      <table className="mcat-stack-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Stack ID</th>
+                            <th scope="col">Connected Process</th>
+                            <th scope="col">Stack Height</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {selectedItem.stackTable.map((row) => (
+                            <tr key={row.id}>
+                              <td>{row.id}</td>
+                              <td>{row.process}</td>
+                              <td>{row.height}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+                {selectedItem.recoveryNote && (
+                  <p className="mcat-dialog__detail-line">
+                    <strong>{selectedItem.recoveryLabel || 'Material Recovery'}:</strong> {selectedItem.recoveryNote}
+                  </p>
+                )}
+                {selectedItem.benefits?.length > 0 && (
+                  <div className="mcat-dialog__block">
+                    <p className="mcat-dialog__subhead">Key Benefits</p>
+                    <ul className="mcat-dialog__list">
+                      {selectedItem.benefits.map((benefit) => (
+                        <li key={benefit}>{benefit}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {selectedItem.environmentNote && (
+                  <p className="mcat-dialog__detail-line">
+                    <strong>Environmental Protection:</strong> {selectedItem.environmentNote}
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="mcat-dialog__footer">
-              <div className="mcat-dialog__copy">
-                <h3 id="mcat-dialog-title">{selectedItem.name}</h3>
-                <p>{selectedItem.description}</p>
-              </div>
               <div className="mcat-dialog__nav">
                 <button
                   type="button"
