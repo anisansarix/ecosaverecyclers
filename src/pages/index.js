@@ -495,7 +495,7 @@ export default function HomePage() {
               <div className="founder-portrait">
                 <img
                   src="/images/founder.jpg"
-                  alt="Founder of ECOSAVE RECYCLERS seated in the Panoli GIDC office in front of the company wall emblem"
+                  alt="Mr. Sanowar Husain, Founder of ECOSAVE RECYCLERS, seated in the Panoli GIDC office in front of the company wall emblem"
                   width="1200"
                   height="1000"
                   loading="lazy"
@@ -523,8 +523,8 @@ export default function HomePage() {
                 </p>
               </blockquote>
               <div className="founder-signoff">
-                <p className="founder-signoff__role">Founder</p>
-                <p className="founder-signoff__org">ECOSAVE RECYCLERS · Panoli GIDC, Ankleshwar</p>
+                <p className="founder-signoff__role">Mr. Sanowar Husain</p>
+                <p className="founder-signoff__org">Founder, ECOSAVE RECYCLERS · Panoli GIDC, Ankleshwar</p>
               </div>
             </div>
           </div>
