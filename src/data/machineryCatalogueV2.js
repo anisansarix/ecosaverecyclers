@@ -68,8 +68,8 @@ export const MACHINERY_ITEMS_V2 = [
     number: '03',
     category: 'dismantling-mechanical',
     name: 'Industrial Conveyor Belt System',
-    image: null,
-    alt: 'Motor-driven industrial conveyor belt system feeding segregated e-waste into the shredder and separation stages',
+    image: '/images/machinery-v2/02b-industrial-conveyor-belt-system.jpg',
+    alt: 'Orange and blue inclined motor-driven industrial conveyor belt system with control buttons and discharge chute',
     description:
       'Safe and systematic transportation of segregated e-waste materials to the industrial shredder and between screening and separation stages.',
     purpose: 'Safe and systematic transportation of segregated e-waste materials to the Industrial Shredder and other processing machines.',
