@@ -21,7 +21,7 @@ const PROCESS_STEPS = [
   },
   {
     range: '07–09',
-    title: 'Magnetic, density, and eddy separation',
+    title: 'Recycling via magnetic, density, and eddy separation',
     description:
       'Automated magnetic, specific-gravity, and eddy current separators extract ferrous and non-ferrous metals at 120 kg/hr.',
     image: '/images/eddy-separator.jpg',
@@ -82,9 +82,9 @@ export default function ProcessCarousel() {
       <div className="wrap">
         <div className="pcar__top">
           <div className="pcar__head">
-            <h2 id="process-h">Twelve steps from pickup to recovery</h2>
+            <h2 id="process-h">Twelve steps from pickup to recycling &amp; recovery</h2>
             <p>
-              Every consignment is weighed, dismantled under suction hoods, separated by metal grade,
+              Every consignment is weighed, dismantled under suction hoods, recycled and separated by metal grade,
               and documented with Form-6 manifests.
             </p>
           </div>

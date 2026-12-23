@@ -51,7 +51,7 @@ export default function Footer({ isSubpage = false }) {
               <h3>Credentials</h3>
               <ul>
                 <li>CCA: AWH-106289</li>
-                <li>Form-6: AWH-141565</li>
+                <li>Form-6: AWH-106289</li>
                 <li>Udyam: GJ-22-0160368</li>
               </ul>
             </div>

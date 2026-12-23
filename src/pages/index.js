@@ -113,7 +113,7 @@ export default function HomePage() {
                   <span className="dot" aria-hidden="true"></span>
                   GPCB CCA AWH-106289 · 65 MT/month capacity
                 </p>
-                <h1 id="hero-h">E-waste recycling for Gujarat industry</h1>
+                <h1 id="hero-h">E-waste recycling for Indian industry</h1>
                 <p className="hero__lead">
                   Doorstep collection in 24 to 48 hours from Panoli GIDC. Calibrated digital weighment, physical hard
                   drive crushing, and four-copy Form-6 manifests.
@@ -206,8 +206,8 @@ export default function HomePage() {
                   </li>
                   <li>
                     <span className="rows__name">
-                      EPR, CFL, and IT refurbishment
-                      <small>Schedule-I PIBO targets, mercury lamp unit, and asset recovery</small>
+                      EPR &amp; IT refurbishment
+                      <small>Schedule-I PIBO targets, electrical e-waste, and asset recovery</small>
                     </span>
                     <span className="rows__pill">780 MTPA</span>
                   </li>
@@ -274,10 +274,9 @@ export default function HomePage() {
                   />
                 </div>
                 <span className="step-num">02</span>
-                <h3 className="t-card">Granulator, CRT, and CFL units</h3>
+                <h3 className="t-card">Granulator, CRT, and Dismantling units</h3>
                 <p className="t-body">
-                  Cable granulator (50–100 kg/hr), CRT cutting unit (10–15 units/hr), compressor cutter, and CFL lamp
-                  unit.
+                  Cable granulator (50–100 kg/hr), CRT cutting unit (10–15 units/hr), and compressor cutter.
                 </p>
               </article>
               <article className="card card--open span-4">
@@ -333,7 +332,7 @@ export default function HomePage() {
                     Form-6 Receiver Auth.
                     <small>Four-copy statutory movement manifests and 11-register plant logs</small>
                   </span>
-                  <span className="rows__pill">AWH-141565</span>
+                  <span className="rows__pill">AWH-106289</span>
                 </li>
                 <li>
                   <span className="rows__name">
@@ -422,7 +421,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <dt>Form-6 receiver auth.</dt>
-                    <dd>AWH-141565</dd>
+                    <dd>AWH-106289</dd>
                   </div>
                   <div>
                     <dt>Process wastewater</dt>
