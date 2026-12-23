@@ -7,8 +7,7 @@ import ProcessCarousel from '../components/ProcessCarousel';
 import MachineryCatalogue from '../components/MachineryCatalogue';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecosaverecyclers.com';
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Plot+No.+C1B-1020,+Road+No-10,+GIDC+Panoli,+Panoli,+Ankleshwar,+Bharuch,+Gujarat+394115';
+const MAPS_URL = 'https://maps.app.goo.gl/2Aex4FEPHNZgiaK87';
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -38,6 +37,11 @@ const STRUCTURED_DATA = {
         addressRegion: 'Gujarat',
         postalCode: '394115',
         addressCountry: 'IN',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 21.5574967,
+        longitude: 72.9860612,
       },
       areaServed: {
         '@type': 'Country',
@@ -637,8 +641,8 @@ export default function HomePage() {
               </ul>
               <div className="contact-map">
                 <iframe
-                  src="https://maps.google.com/maps?q=Plot+No.+C1B-1020,+Road+No-10,+GIDC+Panoli,+Panoli,+Ankleshwar,+Bharuch,+Gujarat+394115&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  title="Google Map showing ECOSAVE RECYCLERS at Plot No. C1B-1020, Road No-10, GIDC Panoli, Bharuch, Gujarat 394115"
+                  src="https://maps.google.com/maps?q=21.5574967,72.9860612+(Ecosave+Recyclers)&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                  title="Google Map showing Ecosave Recyclers at Plot No. C1B-1020, Road No-10, GIDC Panoli, Bharuch, Gujarat 394115"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
