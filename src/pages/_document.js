@@ -4,8 +4,13 @@ export default function Document() {
   return (
     <Html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion="">
       <Head>
-        <link rel="icon" href="/assets/logo-mark.png" type="image/png" />
-        <meta name="theme-color" content="#ffffff" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#1b5e20" />
         <meta name="site-kind" content="other" />
         <meta name="page-type" content="service" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

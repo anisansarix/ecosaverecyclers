@@ -1,0 +1,21 @@
+{
+  "name": "ECOSAVE RECYCLERS",
+  "short_name": "ECOSAVE",
+  "description": "GPCB & CPCB authorized E-Waste Recycling & Resource Recovery plant in Panoli GIDC, Ankleshwar, Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

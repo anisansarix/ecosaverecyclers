@@ -6,6 +6,61 @@ import ActionBar from '../components/ActionBar';
 import ProcessCarousel from '../components/ProcessCarousel';
 import MachineryCatalogue from '../components/MachineryCatalogue';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ecosaverecyclers.com';
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Plot+No.+C1B-1020,+Road+No-10,+GIDC+Panoli,+Panoli,+Ankleshwar,+Bharuch,+Gujarat+394115';
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'RecyclingCenter',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'ECOSAVE RECYCLERS',
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon-512.png`,
+      image: [
+        `${SITE_URL}/images/plant-exterior.jpg`,
+        `${SITE_URL}/images/plant-line.jpg`,
+        `${SITE_URL}/images/machinery-v2/01-doorstep-collection-weighment.jpg`,
+        `${SITE_URL}/images/machinery-v2/02-dismantling-tables-suction-hoods.jpg`,
+        `${SITE_URL}/images/machinery-v2/03-industrial-ewaste-shredder.jpg`,
+        `${SITE_URL}/images/founder.jpg`,
+      ],
+      description:
+        'GPCB & CPCB authorized E-Waste Recycling & Resource Recovery plant (65 MT/Month, CCA Order No. AWH-106289) in Panoli GIDC, Ankleshwar, Gujarat, serving Indian industry with doorstep pickup, calibrated digital weighment, HDD destruction, and four-copy Form-6 manifests.',
+      telephone: '+91-99786-88663',
+      email: 'ecosaverecyclers@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Plot No. C1B-1020, Road No-10, GIDC Panoli, Village: Panoli',
+        addressLocality: 'Ankleshwar',
+        addressRegion: 'Gujarat',
+        postalCode: '394115',
+        addressCountry: 'IN',
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'India',
+      },
+      hasMap: MAPS_URL,
+      founder: [
+        { '@type': 'Person', name: 'Mr. Sanowar Husain' },
+        { '@type': 'Person', name: 'Sama Ansari' },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'ECOSAVE RECYCLERS',
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+      },
+    },
+  ],
+};
+
 export default function HomePage() {
   const [preparedLinks, setPreparedLinks] = useState(null);
 
@@ -92,14 +147,20 @@ export default function HomePage() {
           name="description"
           content="ECOSAVE RECYCLERS is a GPCB & CPCB authorized E-Waste Recycling & Resource Recovery plant (65 MT/Month) in Panoli GIDC, Ankleshwar, Gujarat. Certified HDD data destruction, EPR compliance, Form-6 manifest & 24–48 hr industrial pickup."
         />
+        <link rel="canonical" href={`${SITE_URL}/`} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:title" content="ECOSAVE RECYCLERS | GPCB Authorized E-Waste & Cable Recycler in Gujarat" />
         <meta
           property="og:description"
           content="GPCB & CPCB authorized E-Waste Recycling & Resource Recovery plant (65 MT/Month) at Panoli GIDC, Ankleshwar, Gujarat."
         />
-        <meta property="og:image" content="/images/plant-exterior.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/images/plant-exterior.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </Head>
 
       <Header />
