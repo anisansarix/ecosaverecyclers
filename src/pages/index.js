@@ -522,8 +522,14 @@ export default function HomePage() {
                 </p>
               </blockquote>
               <div className="founder-signoff">
-                <p className="founder-signoff__role">Mr. Sanowar Husain</p>
-                <p className="founder-signoff__org">Founder, ECOSAVE RECYCLERS · Panoli GIDC, Ankleshwar</p>
+                <div className="founder-signoff__person">
+                  <p className="founder-signoff__role">Mr. Sanowar Husain</p>
+                  <p className="founder-signoff__org">Founder, ECOSAVE RECYCLERS</p>
+                </div>
+                <div className="founder-signoff__person">
+                  <p className="founder-signoff__role">Sama Ansari</p>
+                  <p className="founder-signoff__org">Co-Founder, ECOSAVE RECYCLERS</p>
+                </div>
               </div>
             </div>
           </div>

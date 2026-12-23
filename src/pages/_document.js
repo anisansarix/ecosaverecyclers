@@ -151,7 +151,8 @@ export default function Document() {
           .founder-copy .section-head { margin-bottom: var(--s-5); }
           .founder-quote { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--s-4); }
           .founder-quote p { font-size: 16px; line-height: 1.65; color: var(--body-ink); max-width: 58ch; }
-          .founder-signoff { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+          .founder-signoff { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--s-3); }
+          .founder-signoff__person { display: flex; flex-direction: column; gap: 2px; }
           .founder-signoff__role { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0; }
           .founder-signoff__org { font-size: 14px; color: var(--muted); margin: 0; }
 
